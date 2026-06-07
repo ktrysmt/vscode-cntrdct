@@ -1,0 +1,81 @@
+# cntrdct for VS Code
+
+Inline diagnostics from [cntrdct](https://github.com/ktrysmt/cntrdct), an
+evidence-based contradiction linter. Every finding cites the peer-reviewed
+prior art that justifies the detection.
+
+This extension is a thin client: it launches the `cntrdct-lsp` language server
+(shipped by the `cntrdct` crate) and renders its diagnostics in the editor.
+
+## Supported languages
+
+Rust, Python, TypeScript (`.ts` / `.mts` / `.cts`), and Go.
+
+The cross-cutting detectors are:
+
+- arg-swap — swapped call arguments
+- clone-drift — drifted copy-pasted clones
+- comment-code — doc/code contradictions
+- unreachable-after-terminator — code after a divergent terminator
+- pr-miner — association-rule violations mined from the corpus
+
+(Rust also ships `config-interaction`, and Python ships
+`unreachable-except`.)
+
+## How the server binary is obtained
+
+On first activation the extension downloads the matching `cntrdct-lsp` binary
+from [cntrdct's GitHub Releases](https://github.com/ktrysmt/cntrdct/releases),
+verifies its SHA-256, and caches it under the extension's global storage. No
+binary is bundled in the `.vsix`.
+
+Prebuilt binaries exist for:
+
+| OS | Arch | Target |
+| --- | --- | --- |
+| Linux | x64 | `x86_64-unknown-linux-gnu` |
+| Linux | arm64 | `aarch64-unknown-linux-gnu` |
+| macOS | arm64 (Apple Silicon) | `aarch64-apple-darwin` |
+| Windows | x64 | `x86_64-pc-windows-msvc` |
+
+On any other platform (for example Intel macOS), install the server yourself —
+`cargo install cntrdct --features lsp` — and point the extension at it via
+`cntrdct.server.path`, or place `cntrdct-lsp` on your `PATH`.
+
+## Settings
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `cntrdct.enable` | `true` | Enable/disable the language server. |
+| `cntrdct.server.path` | `""` | Absolute path to a `cntrdct-lsp` binary. Overrides the download. |
+| `cntrdct.server.version` | `v0.11.0` | Release tag to download when no `server.path` is set. |
+| `cntrdct.trace.server` | `off` | Trace JSON-RPC traffic (`off` / `messages` / `verbose`). |
+
+## Commands
+
+- `cntrdct: Restart Language Server`
+- `cntrdct: Show Output Channel`
+
+## Privacy / network
+
+The default `scan` path is deterministic and network-free. This extension only
+reaches the network to download the `cntrdct-lsp` release asset on first use
+(or when `cntrdct.server.version` changes). It never sends your source code
+anywhere.
+
+## Development
+
+```sh
+pnpm install
+pnpm run compile        # bundle to dist/extension.js
+pnpm run watch          # rebuild on change
+pnpm run check-types    # tsc --noEmit
+pnpm run lint
+pnpm run package        # build a .vsix (requires @vscode/vsce)
+```
+
+Press F5 in VS Code to launch an Extension Development Host.
+
+## License
+
+MIT. See [LICENSE](./LICENSE).

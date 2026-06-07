@@ -1,0 +1,15 @@
+.vscode/**
+.github/**
+src/**
+out/**
+node_modules/**
+.gitignore
+.vscodeignore
+esbuild.js
+eslint.config.mjs
+tsconfig.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+**/*.map
+**/*.ts
+!dist/extension.js

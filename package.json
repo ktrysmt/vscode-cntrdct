@@ -1,0 +1,111 @@
+{
+  "name": "vscode-cntrdct",
+  "displayName": "cntrdct",
+  "description": "Evidence-based contradiction linter for Rust, Python, TypeScript, and Go. Every finding cites peer-reviewed prior art.",
+  "version": "0.1.0",
+  "publisher": "ktrysmt",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ktrysmt/vscode-cntrdct.git"
+  },
+  "homepage": "https://github.com/ktrysmt/cntrdct",
+  "bugs": {
+    "url": "https://github.com/ktrysmt/vscode-cntrdct/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "lint",
+    "linter",
+    "static analysis",
+    "rust",
+    "python",
+    "typescript",
+    "go",
+    "contradiction",
+    "clone",
+    "sarif"
+  ],
+  "activationEvents": [
+    "onLanguage:rust",
+    "onLanguage:python",
+    "onLanguage:typescript",
+    "onLanguage:go"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cntrdct.restartServer",
+        "title": "Restart Language Server",
+        "category": "cntrdct"
+      },
+      {
+        "command": "cntrdct.showOutputChannel",
+        "title": "Show Output Channel",
+        "category": "cntrdct"
+      }
+    ],
+    "configuration": {
+      "title": "cntrdct",
+      "properties": {
+        "cntrdct.enable": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Enable the cntrdct language server. Requires a window reload or `cntrdct: Restart Language Server` to take effect."
+        },
+        "cntrdct.server.path": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Absolute path to a `cntrdct-lsp` binary. When set, the extension uses this binary instead of downloading one from GitHub Releases. Leave empty to auto-manage the binary."
+        },
+        "cntrdct.server.version": {
+          "type": "string",
+          "default": "v0.11.0",
+          "markdownDescription": "Release tag of the `cntrdct-lsp` binary to download from [GitHub Releases](https://github.com/ktrysmt/cntrdct/releases) (e.g. `v0.11.0`). Ignored when `#cntrdct.server.path#` is set."
+        },
+        "cntrdct.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Trace the JSON-RPC traffic between VS Code and the cntrdct language server (for debugging)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run check-types && node esbuild.js --production",
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "package": "vsce package --no-dependencies",
+    "vsce:publish": "vsce publish --no-dependencies"
+  },
+  "dependencies": {
+    "extract-zip": "^2.0.1",
+    "tar": "^7.4.3",
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.23.0",
+    "eslint": "^9.9.0",
+    "typescript": "^5.5.0"
+  },
+  "packageManager": "pnpm@11.5.1"
+}
