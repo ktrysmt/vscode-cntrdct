@@ -15,3 +15,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Settings: `cntrdct.enable`, `cntrdct.server.path`, `cntrdct.server.version`,
   `cntrdct.trace.server`.
 - Commands: `cntrdct: Restart Language Server`, `cntrdct: Show Output Channel`.
+- Headless end-to-end test (`pnpm run test:e2e`) that downloads a real
+  `cntrdct-lsp` and drives an initialize -> didOpen -> publishDiagnostics ->
+  shutdown round-trip; wired into CI.
+
+### Changed
+
+- Split the vscode-free download/verify/extract core into `src/download.ts`
+  so it can be exercised headlessly; `src/binaryManager.ts` now layers the
+  VS Code settings / global-storage cache on top.

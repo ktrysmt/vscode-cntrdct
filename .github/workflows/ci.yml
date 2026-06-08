@@ -35,3 +35,6 @@ jobs:
 
       - name: package (vsix)
         run: pnpm run package
+
+      - name: e2e (downloads cntrdct-lsp, drives an LSP round-trip)
+        run: pnpm run test:e2e

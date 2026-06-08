@@ -71,8 +71,14 @@ pnpm run compile        # bundle to dist/extension.js
 pnpm run watch          # rebuild on change
 pnpm run check-types    # tsc --noEmit
 pnpm run lint
+pnpm run test:e2e       # download cntrdct-lsp + drive a real LSP round-trip
 pnpm run package        # build a .vsix (requires @vscode/vsce)
 ```
+
+`test:e2e` runs headlessly (no VS Code). It obtains a real `cntrdct-lsp`
+binary (downloaded, or `CNTRDCT_LSP_PATH` if set) and asserts that opening a
+document yields a diagnostic with `source: "cntrdct"`. It skips with exit 0 on
+platforms with no prebuilt asset.
 
 Press F5 in VS Code to launch an Extension Development Host.
 
