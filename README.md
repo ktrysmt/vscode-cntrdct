@@ -7,6 +7,30 @@ prior art that justifies the detection.
 This extension is a thin client: it launches the `cntrdct-lsp` language server
 (shipped by the `cntrdct` crate) and renders its diagnostics in the editor.
 
+## Installation
+
+This extension is distributed as a `.vsix` on
+[GitHub Releases](https://github.com/ktrysmt/vscode-cntrdct/releases) — it is
+not published to the VS Code Marketplace.
+
+1. Download the latest `vscode-cntrdct-<version>.vsix` from the
+   [Releases page](https://github.com/ktrysmt/vscode-cntrdct/releases/latest).
+2. Install it from the command line:
+
+   ```sh
+   code --install-extension vscode-cntrdct-<version>.vsix
+   ```
+
+   Or, in VS Code: open the Extensions view, click the `...` menu in its
+   header, and choose "Install from VSIX...".
+
+To update later, download the newer `.vsix` and run the same command with
+`--force` to replace the installed version:
+
+```sh
+code --install-extension vscode-cntrdct-<version>.vsix --force
+```
+
 ## Supported languages
 
 Rust, Python, TypeScript (`.ts` / `.mts` / `.cts`), and Go.
@@ -48,7 +72,7 @@ On any other platform (for example Intel macOS), install the server yourself —
 | --- | --- | --- |
 | `cntrdct.enable` | `true` | Enable/disable the language server. |
 | `cntrdct.server.path` | `""` | Absolute path to a `cntrdct-lsp` binary. Overrides the download. |
-| `cntrdct.server.version` | `v0.11.0` | Release tag to download when no `server.path` is set. |
+| `cntrdct.server.version` | `v0.15.1` | Release tag to download when no `server.path` is set. |
 | `cntrdct.trace.server` | `off` | Trace JSON-RPC traffic (`off` / `messages` / `verbose`). |
 
 ## Commands

@@ -19,7 +19,7 @@ import * as tar from "tar";
 import extractZip from "extract-zip";
 
 const RELEASES_BASE = "https://github.com/ktrysmt/cntrdct/releases/download";
-export const DEFAULT_VERSION = "v0.11.0";
+export const DEFAULT_VERSION = "v0.15.1";
 
 export type LogFn = (message: string) => void;
 

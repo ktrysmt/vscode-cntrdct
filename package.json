@@ -2,7 +2,7 @@
   "name": "vscode-cntrdct",
   "displayName": "cntrdct",
   "description": "Evidence-based contradiction linter for Rust, Python, TypeScript, and Go. Every finding cites peer-reviewed prior art.",
-  "version": "0.1.0",
+  "version": "0.15.1",
   "publisher": "ktrysmt",
   "license": "MIT",
   "repository": {
@@ -67,8 +67,8 @@
         },
         "cntrdct.server.version": {
           "type": "string",
-          "default": "v0.11.0",
-          "markdownDescription": "Release tag of the `cntrdct-lsp` binary to download from [GitHub Releases](https://github.com/ktrysmt/cntrdct/releases) (e.g. `v0.11.0`). Ignored when `#cntrdct.server.path#` is set."
+          "default": "v0.15.1",
+          "markdownDescription": "Release tag of the `cntrdct-lsp` binary to download from [GitHub Releases](https://github.com/ktrysmt/cntrdct/releases) (e.g. `v0.15.1`). Ignored when `#cntrdct.server.path#` is set."
         },
         "cntrdct.trace.server": {
           "type": "string",

@@ -1,0 +1,61 @@
+name: Release
+
+# Tag-driven: pushing an annotated `vX.Y.Z` tag packages the extension into a
+# `.vsix` and attaches it to a GitHub Release. No VS Code Marketplace publish;
+# users install the `.vsix` by hand (see README "Installation").
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: package vsix + github release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: install
+        run: pnpm install --frozen-lockfile
+
+      # Guard: the tag (minus the leading `v`) must equal package.json's
+      # version, so a mistagged release fails here instead of shipping a
+      # `.vsix` whose filename/version disagrees with the tag.
+      - name: verify tag matches package.json version
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          pkg_version="$(node -p "require('./package.json').version")"
+          if [ "${tag}" != "v${pkg_version}" ]; then
+            echo "::error::tag ${tag} does not match package.json version v${pkg_version}"
+            exit 1
+          fi
+          echo "VSIX=vscode-cntrdct-${pkg_version}.vsix" >> "${GITHUB_ENV}"
+
+      # `pnpm run package` runs the `vscode:prepublish` hook (check-types +
+      # esbuild --production) before `vsce package --no-dependencies`, matching
+      # the CI packaging step.
+      - name: package (vsix)
+        run: pnpm run package
+
+      - name: create github release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "${GITHUB_REF_NAME}" "${VSIX}" \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes \
+            --verify-tag
