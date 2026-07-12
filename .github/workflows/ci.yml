@@ -12,9 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Pin pnpm via package.json's `packageManager` field only; passing
+      # `version:` as well makes pnpm/action-setup@v4 fail on a mismatch.
       - uses: pnpm/action-setup@v4
-        with:
-          version: 9
 
       - uses: actions/setup-node@v4
         with:
